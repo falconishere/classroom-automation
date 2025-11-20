@@ -41,14 +41,8 @@ export async function middleware(request: NextRequest) {
             return NextResponse.redirect(new URL('/login', request.url))
         }
 
-        // Check role
-        const { data: profile } = await supabase
-            .from('profiles')
-            .select('role')
-            .eq('id', user.id)
-            .single()
-
-        const role = profile?.role || 'student'
+        // Check role from metadata (faster than DB query)
+        const role = user.user_metadata?.role || 'student'
 
         if (request.nextUrl.pathname.startsWith('/admin') && role !== 'admin') {
             return NextResponse.redirect(new URL('/student', request.url))
@@ -62,13 +56,7 @@ export async function middleware(request: NextRequest) {
     // Auth routes (redirect if already logged in)
     if (['/login', '/signup'].includes(request.nextUrl.pathname)) {
         if (user) {
-            const { data: profile } = await supabase
-                .from('profiles')
-                .select('role')
-                .eq('id', user.id)
-                .single()
-
-            const role = profile?.role || 'student'
+            const role = user.user_metadata?.role || 'student'
             if (role === 'admin') {
                 return NextResponse.redirect(new URL('/admin', request.url))
             } else {

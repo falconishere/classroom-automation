@@ -9,9 +9,9 @@ export default function Home() {
         <div className="container mx-auto px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-emerald-400 to-cyan-400 flex items-center justify-center">
-              <span className="font-bold text-black">EH</span>
+              <GraduationCap className="h-5 w-5 text-black" />
             </div>
-            <span className="font-bold text-xl tracking-tight">Exquisite Hackers</span>
+            <span className="font-bold text-xl tracking-tight">Classroom Bot</span>
           </div>
           <div className="flex items-center gap-4">
             <Link
@@ -39,9 +39,9 @@ export default function Home() {
           </div>
 
           <h1 className="text-5xl md:text-7xl font-bold mb-8 tracking-tight">
-            Classroom Automation <br />
+            Class Automation Bot <br />
             <span className="bg-gradient-to-r from-emerald-400 via-cyan-400 to-blue-500 bg-clip-text text-transparent">
-              Reimagined for Hackers
+              for Students & Faculty
             </span>
           </h1>
 
@@ -102,7 +102,7 @@ export default function Home() {
 
       {/* Footer */}
       <footer className="border-t border-white/10 py-8 text-center text-gray-500 text-sm">
-        <p>© 2024 Exquisite Hackers. Built for the Hackathon.</p>
+        <p>© 2024 Classroom Automation Bot. All rights reserved.</p>
       </footer>
     </div>
   )

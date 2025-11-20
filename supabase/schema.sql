@@ -148,3 +148,46 @@ create policy "Admins can update submissions (grade/feedback)." on submissions
       where profiles.id = auth.uid() and profiles.role = 'admin'
     )
   );
+
+-- Notes Table
+create table notes (
+  id uuid default gen_random_uuid() primary key,
+  created_at timestamp with time zone default timezone('utc'::text, now()) not null,
+  title text not null,
+  content text not null,
+  created_by uuid references profiles(id) not null
+);
+
+-- RLS for Notes
+alter table notes enable row level security;
+
+create policy "Everyone can view notes"
+  on notes for select
+  using ( true );
+
+create policy "Admins can insert notes"
+  on notes for insert
+  with check (
+    exists (
+      select 1 from profiles
+      where profiles.id = auth.uid() and profiles.role = 'admin'
+    )
+  );
+
+create policy "Admins can update notes"
+  on notes for update
+  using (
+    exists (
+      select 1 from profiles
+      where profiles.id = auth.uid() and profiles.role = 'admin'
+    )
+  );
+
+create policy "Admins can delete notes"
+  on notes for delete
+  using (
+    exists (
+      select 1 from profiles
+      where profiles.id = auth.uid() and profiles.role = 'admin'
+    )
+  );

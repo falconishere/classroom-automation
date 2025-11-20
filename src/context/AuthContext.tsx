@@ -27,13 +27,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
             setUser(user)
 
             if (user) {
-                const { data: profile } = await supabase
-                    .from('profiles')
-                    .select('role')
-                    .eq('id', user.id)
-                    .single()
-
-                setRole(profile?.role || 'student')
+                setRole(user.user_metadata?.role || 'student')
             }
 
             setLoading(false)
@@ -49,12 +43,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
             } else if (session?.user) {
                 setUser(session.user)
                 // Fetch role again if needed, or rely on initial load
-                const { data: profile } = await supabase
-                    .from('profiles')
-                    .select('role')
-                    .eq('id', session.user.id)
-                    .single()
-                setRole(profile?.role || 'student')
+                setRole(session.user.user_metadata?.role || 'student')
             }
         })
 
